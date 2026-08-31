@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harshit Workout Tracker</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">PYTHON × HARPERDB</p>
+        <h1>Workout Tracker</h1>
+        <p class="sub">Save, browse, update and delete your favorite workouts from one clean dashboard.</p>
+      </div>
+      <button class="primary" onclick="openForm()">+ Add workout</button>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><span id="totalCount">0</span><small>Total</small></div>
+      <div class="stat"><span id="favoriteCount">0</span><small>Favorites</small></div>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" placeholder="Search workouts..." oninput="render()">
+      <select id="categoryFilter" onchange="render()">
+        <option value="">All categories</option>
+      </select>
+    </section>
+
+    <section id="workouts" class="grid"></section>
+  </main>
+
+  <dialog id="workoutDialog">
+    <form method="dialog" id="workoutForm" onsubmit="saveWorkout(event)">
+      <div class="dialog-head">
+        <h2 id="formTitle">Add workout</h2>
+        <button type="button" class="icon" onclick="closeForm()">×</button>
+      </div>
+      <input type="hidden" id="workoutId">
+
+      <label>Title<input id="title" required></label>
+      <label>Description<textarea id="description" rows="3"></textarea></label>
+
+      <div class="two">
+        <label>Category<input id="category" placeholder="Strength"></label>
+        <label>Difficulty
+          <select id="difficulty">
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="three">
+        <label>Minutes<input id="duration" type="number" min="0"></label>
+        <label>Sets<input id="sets" type="number" min="0"></label>
+        <label>Reps<input id="reps" type="number" min="0"></label>
+      </div>
+
+      <label>YouTube URL
+        <div class="inline">
+          <input id="videoUrl" placeholder="https://youtube.com/watch?v=...">
+          <button type="button" class="secondary" onclick="previewYoutube()">Preview</button>
+        </div>
+      </label>
+
+      <img id="preview" class="preview hidden" alt="Workout thumbnail">
+
+      <label class="check"><input id="favorite" type="checkbox" checked> Favorite workout</label>
+
+      <div class="actions">
+        <button type="button" class="secondary" onclick="closeForm()">Cancel</button>
+        <button class="primary" type="submit">Save workout</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
